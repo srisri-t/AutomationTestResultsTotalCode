@@ -1,8 +1,12 @@
 // vue.config.js for GitHub Pages deployment with performance optimizations
 const path = require("path");
 
-// Use root path for Netlify, subdirectory for GitHub Pages
-const publicPath = process.env.NETLIFY || process.env.CONTEXT === 'production' ? "/" : "/TestResults/";
+// Use root path for Netlify, or use REPO_NAME env var for GitHub Pages (falls back to /TestResults/)
+const publicPath = process.env.NETLIFY || process.env.CONTEXT === 'production'
+  ? "/"
+  : process.env.REPO_NAME
+    ? `/${process.env.REPO_NAME}/`
+    : "/TestResults/";
 
 module.exports = {
   publicPath: publicPath,

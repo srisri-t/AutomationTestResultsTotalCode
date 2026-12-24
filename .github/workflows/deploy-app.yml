@@ -55,6 +55,7 @@ jobs:
           npm run build
         env:
           NODE_ENV: production
+          REPO_NAME: ${{ github.event.repository.name }}
 
       - name: Validate build output
         run: |
